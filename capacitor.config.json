@@ -1,0 +1,10 @@
+{
+  "appId": "com.patinhovoador.game",
+  "appName": "Patinho Voador",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#1B4332",
+    "allowMixedContent": false
+  }
+}
