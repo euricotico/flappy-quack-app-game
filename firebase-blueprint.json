@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public club leaderboard record storing a Pathfinder player's chosen display name, club unit, best score, and unlocked in-game milestones (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Display name chosen by the player for the club ranking.",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "unit": {
+          "type": "string",
+          "description": "Pathfinder club unit (or Diretoria) that the player belongs to.",
+          "enum": [
+            "Leões",
+            "Linces",
+            "Leopardos",
+            "Harpias",
+            "Águias",
+            "Panteras",
+            "Diretoria"
+          ]
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Player's best score achieved in Patinho Voador (0 to 100000)."
+        },
+        "completedLevelsCount": {
+          "type": "integer",
+          "description": "Number of campaign stages completed (0 to 10)."
+        },
+        "specialtiesCount": {
+          "type": "integer",
+          "description": "Number of unique Pathfinder specialty badges collected (0 to 8)."
+        },
+        "excellenceUnlocked": {
+          "type": "boolean",
+          "description": "Whether the player has earned the Insígnia de Excelência in Endless Mode."
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Explicit visibility marker enforced by list security rules.",
+          "enum": [
+            "public"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the player first joined the leaderboard."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile or score update."
+        }
+      },
+      "required": [
+        "uid",
+        "playerName",
+        "unit",
+        "bestScore",
+        "completedLevelsCount",
+        "specialtiesCount",
+        "excellenceUnlocked",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "One public leaderboard document per verified player (document ID equals player UID) used to compute club unit rankings and individual rankings."
+    }
+  }
+}

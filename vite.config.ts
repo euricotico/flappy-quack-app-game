@@ -23,10 +23,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Patinho Voador',
-          short_name: 'Patinho',
+          name: 'Voa desbravador, voa!',
+          short_name: 'Voa DBV!',
           description:
-            'Jogo estilo Flappy Bird com 10 fases desafiadoras estrelado por um patinho amarelo desbravador.',
+            'Jogo do Clube Escolta Real com 10 fases desafiadoras, personagens de cada unidade e tabela de classificação.',
           dir: 'ltr',
           lang: 'pt-BR',
           theme_color: '#1B4332',
@@ -60,6 +60,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {
