@@ -33,8 +33,8 @@ jobs:
           npm run build
           rm -f dist/sw.js dist/workbox-*.js
           npx cap add android
-          sed -i 's/versionCode 1/versionCode 2/g' android/app/build.gradle
-          sed -i 's/versionName "1.0"/versionName "1.1"/g' android/app/build.gradle
+          sed -i 's/versionCode 1.2/versionCode 1.2/g' android/app/build.gradle
+          sed -i 's/versionName "1.2"/versionName "1.2"/g' android/app/build.gradle
           mkdir -p assets
           cp public/pwa-512x512.png assets/icon.png
           cp public/pwa-512x512.png assets/splash.png
@@ -50,5 +50,5 @@ jobs:
       - name: Salvar APK para download
         uses: actions/upload-artifact@v4
         with:
-          name: flappy-frog-offline-apk
+          name: voa-desbravador-voa-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
