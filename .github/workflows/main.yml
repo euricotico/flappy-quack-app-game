@@ -26,29 +26,31 @@ jobs:
       - name: Instalar dependencias e Capacitor Android
         run: |
           npm install --legacy-peer-deps
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets --legacy-peer-deps
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor-firebase/authentication --legacy-peer-deps
 
       - name: Compilar Web e sincronizar Android
         run: |
           npm run build
           rm -f dist/sw.js dist/workbox-*.js
           npx cap add android
-          sed -i 's/versionCode 1.2/versionCode 1.2/g' android/app/build.gradle
-          sed -i 's/versionName "1.2"/versionName "1.2"/g' android/app/build.gradle
+          cp google-services.json android/app/google-services.json
+          sed -i 's/versionCode 1/versionCode 3/g' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.2"/g' android/app/build.gradle
           mkdir -p assets
           cp public/pwa-512x512.png assets/icon.png
           cp public/pwa-512x512.png assets/splash.png
           npx capacitor-assets generate --android
-          npx cap sync
+          npx cap sync android
 
-      - name: Gerar APK
+      - name: Gerar APK e exibir SHA-1
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep "SHA1:"
 
       - name: Salvar APK para download
         uses: actions/upload-artifact@v4
         with:
-          name: voa-desbravador-voa-apk
+          name: flappy-frog-offline-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
