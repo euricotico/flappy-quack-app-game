@@ -1,6 +1,6 @@
 {
   "appId": "com.patinhovoador.game",
-  "appName": "voa Desbravador voa",
+  "appName": "Patinho Voador",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "android": {
